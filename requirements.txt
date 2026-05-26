@@ -1,0 +1,6 @@
+vllm==0.19.0
+datasets==4.8.4
+modelscope==1.36.1
+tenacity==9.1.4
+addict==2.4.0
+peft==0.19.1

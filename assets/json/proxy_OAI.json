@@ -1,0 +1,711 @@
+curl -X POST http: //localhost:50011/v1/chat/completions \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好，简单介绍下自己"
+    }
+  ]
+}'
+
+{
+  "id": "chatcmpl-a22eff47b69c2a3f",
+  "object": "chat.completion",
+  "created": 1779245294,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "你",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [],
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop",
+      "stop_reason": null,
+      "token_ids": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 17,
+    "total_tokens": 267,
+    "completion_tokens": 250,
+    "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null
+}
+
+curl -X POST http: //localhost:50011/v1/chat/completions \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 10,
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好，简单介绍下自己"
+    }
+  ]
+}'
+
+{
+  "id": "chatcmpl-8a2aaa61dfc80597",
+  "object": "chat.completion",
+  "created": 1779245508,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "你好！我是通义千问（Qwen",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [],
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "length",
+      "stop_reason": null,
+      "token_ids": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 17,
+    "total_tokens": 27,
+    "completion_tokens": 10,
+    "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null
+}
+
+curl -X POST http: //localhost:50011/v1/chat/completions \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 2048,
+  "temperature": 0.5,
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "获取指定城市实时天气",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "城市名称"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "calc_number",
+        "description": "数字加减乘除计算",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "add",
+                "sub",
+                "mul",
+                "div"
+              ]
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "op"
+          ]
+        }
+      }
+    }
+  ]
+}'
+
+{
+  "id": "chatcmpl-87e5007826ea6bc4",
+  "object": "chat.completion",
+  "created": 1779246322,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "你",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9f94b1d044cfd2e7",
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "arguments": "{\"city\": \"北京\"}"
+            }
+          },
+          {
+            "id": "chatcmpl-tool-80d7326908cc83c2",
+            "type": "function",
+            "function": {
+              "name": "calc_number",
+              "arguments": "{\"a\": 156, \"b\": 44, \"op\": \"add\"}"
+            }
+          }
+        ],
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 477,
+    "completion_tokens": 85,
+    "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null
+}
+
+
+curl -X POST http: //localhost:50011/v1/chat/completions \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 2048,
+  "temperature": 0.5,
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "获取指定城市实时天气",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "城市名称"
+            }
+          },
+          "required": [
+            "city"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "calc_number",
+        "description": "数字加减乘除计算",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "number"
+            },
+            "b": {
+              "type": "number"
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "add",
+                "sub",
+                "mul",
+                "div"
+              ]
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "op"
+          ]
+        }
+      }
+    }
+  ]
+}'
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "role": "assistant",
+        "content": ""
+      },
+      "logprobs": null,
+      "finish_reason": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 392,
+    "completion_tokens": 0
+  },
+  "prompt_token_ids": null
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "content": "你好"
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 393,
+    "completion_tokens": 1
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "content": "\n\n"
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 399,
+    "completion_tokens": 7
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "id": "call_0f0ade6f03114c2a8999dc4b",
+            "type": "function",
+            "index": 0,
+            "function": {
+              "name": "get_weather",
+              "arguments": ""
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 406,
+    "completion_tokens": 14
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 0,
+            "function": {
+              "arguments": "{"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 407,
+    "completion_tokens": 15
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 0,
+            "function": {
+              "arguments": "\"city\": \"北京\""
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 418,
+    "completion_tokens": 26
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 0,
+            "function": {
+              "arguments": "}"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 422,
+    "completion_tokens": 30
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "id": "call_257380aa71c542ceac53ffbf",
+            "type": "function",
+            "index": 1,
+            "function": {
+              "name": "calc_number",
+              "arguments": ""
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 433,
+    "completion_tokens": 41
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 1,
+            "function": {
+              "arguments": "{"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 434,
+    "completion_tokens": 42
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 1,
+            "function": {
+              "arguments": "\"a\": 156"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 446,
+    "completion_tokens": 54
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 1,
+            "function": {
+              "arguments": ", \"b\": 44"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 458,
+    "completion_tokens": 66
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 1,
+            "function": {
+              "arguments": ", \"op\": \"add\""
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 470,
+    "completion_tokens": 78
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "tool_calls": [
+          {
+            "index": 1,
+            "function": {
+              "arguments": "}"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 474,
+    "completion_tokens": 82
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [
+    {
+      "index": 0,
+      "delta": {
+        "content": ""
+      },
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "stop_reason": null,
+      "token_ids": null
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 477,
+    "completion_tokens": 85
+  }
+}
+
+data: {
+  "id": "chatcmpl-af9dd5af3a6faf2c",
+  "object": "chat.completion.chunk",
+  "created": 1779250039,
+  "model": "qwen3.6-35b-a3b",
+  "choices": [],
+  "usage": {
+    "prompt_tokens": 392,
+    "total_tokens": 477,
+    "completion_tokens": 85
+  }
+}
+
+data: [DONE
+]

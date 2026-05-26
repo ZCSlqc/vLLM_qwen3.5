@@ -1,0 +1,163 @@
+curl -X POST "http://localhost:50011/anthropic/v1/messages" \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 1024,
+  "messages": [{"role":"user","content":"你好，简单介绍下自己"}]
+}'
+
+{"id":"2ab36d18-beb6-4b4b-a2f5-b9c6bef01a14","type":"message","role":"assistant","model":"qwen3.6-35b-a3b","content":[{"type":"text","text":"你"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":17,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"service_tier":"standard"}
+
+curl -X POST "http://localhost:50011/anthropic/v1/messages" \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 10,
+  "messages": [{"role":"user","content":"你好，简单介绍下自己"}]
+}'
+
+{"id":"a770ac0a-2886-43b1-8769-20d4353a22e8","type":"message","role":"assistant","model":"qwen3.6-35b-a3b","content":[{"type":"text","text":"你好！我是通义千问（Qwen"}],"stop_reason":"max_tokens","stop_sequence":null,"usage":{"input_tokens":17,"output_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"service_tier":"standard"}
+
+
+curl -X POST "http://localhost:50011/anthropic/v1/messages" \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "messages": [
+    {"role":"user","content":"你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"}
+  ],
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "获取指定城市实时天气",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "城市名称"
+          }
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "calc_number",
+      "description": "数字加减乘除计算",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {"type": "number"},
+          "b": {"type": "number"},
+          "op": {"type": "string","enum":["add","sub","mul","div"]}
+        },
+        "required": ["a","b","op"]
+      }
+    }
+  ],
+  "tool_choice": {"type": "auto"}
+}'
+
+{"id":"79f60a67-8a1d-4871-9d28-249b47466d97","type":"message","role":"assistant","model":"qwen3.6-35b-a3b","content":[{"type":"text","text":"你好！\n\n"},{"type":"tool_use","id":"call_00_121e58412b5c4b84b80b8692","name":"get_weather","input":{"city":"北京"}},{"type":"tool_use","id":"call_01_1c7d8a6430d94a29a395f3fa","name":"calc_number","input":{"a":156,"b":44,"op":"add"}}],"stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":392,"output_tokens":81,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"service_tier":"standard"}}
+
+curl -X POST "http://localhost:50011/anthropic/v1/messages" \
+-H "Authorization: Bearer sk-123456789abcdef" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "qwen3.6-35b-a3b",
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "stream": true,
+  "messages": [
+    {"role":"user","content":"你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"}
+  ],
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "获取指定城市实时天气",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "城市名称"
+          }
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "calc_number",
+      "description": "数字加减乘除计算",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {"type": "number"},
+          "b": {"type": "number"},
+          "op": {"type": "string","enum":["add","sub","mul","div"]}
+        },
+        "required": ["a","b","op"]
+      }
+    }
+  ],
+  "tool_choice": {"type": "auto"}
+}'
+
+event: message_start
+data: {"type": "message_start", "message": {"id": "a764d5c9-64cc-4c49-935b-2feb96e27af8", "type": "message", "role": "assistant", "model": "qwen3.6-35b-a3b", "content": [], "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 392, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 0, "service_tier": "standard"}}}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "你好"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 0}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 1, "content_block": {"type": "tool_use", "id": "call_00_a3be90c2fedc44a08075638c", "name": "get_weather", "input": {}}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "input_json_delta", "partial_json": "{"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "input_json_delta", "partial_json": "\"city\": \"北京\""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "input_json_delta", "partial_json": "}"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 1}
+
+event: content_block_start
+data: {"type": "content_block_start", "index": 2, "content_block": {"type": "tool_use", "id": "call_01_5f934e3059c14919a7a27946", "name": "calc_number", "input": {}}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 2, "delta": {"type": "input_json_delta", "partial_json": "{"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 2, "delta": {"type": "input_json_delta", "partial_json": "\"a\": 156"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 2, "delta": {"type": "input_json_delta", "partial_json": ", \"b\": 44"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 2, "delta": {"type": "input_json_delta", "partial_json": ", \"op\": \"add\""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 2, "delta": {"type": "input_json_delta", "partial_json": "}"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 2}
+
+event: message_delta
+data: {"type": "message_delta", "delta": {"stop_reason": "tool_use", "stop_sequence": null}, "usage": {"input_tokens": 392, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 105, "service_tier": "standard"}}
+
+event: message_stop
+data: {"type": "message_stop"}

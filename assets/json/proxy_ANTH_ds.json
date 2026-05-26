@@ -1,0 +1,245 @@
+curl -X POST "https://api.deepseek.com/anthropic/v1/messages" \
+-H "x-api-key: sk-f3962c1d3c0546f394178ddc15c7f238" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "deepseek-v4-flash",
+  "max_tokens": 1024,
+  "messages": [{"role":"user","content":"你好，简单介绍下自己"}]
+}'
+
+{"id":"51ce13c1-d95a-43f1-a424-9091aee01204","type":"message","role":"assistant","model":"deepseek-v4-flash","content":[{"type":"thinking","thinking":"好","signature":"51ce13c1-d95a-43f1-a424-9091aee01204"},{"type":"text","text":"你"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":313,"service_tier":"standard"}}
+
+curl -X POST "https://api.deepseek.com/anthropic/v1/messages" \
+-H "x-api-key: sk-f3962c1d3c0546f394178ddc15c7f238" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "deepseek-v4-flash",
+  "max_tokens": 10,
+  "messages": [{"role":"user","content":"你好，简单介绍下自己"}]
+}'
+
+{"id":"5a63d83f-f9ac-49dd-8971-dfca471c7d00","type":"message","role":"assistant","model":"deepseek-v4-flash","content":[{"type":"thinking","thinking":"嗯，用户问的是“简单介绍下自己","signature":"5a63d83f-f9ac-49dd-8971-dfca471c7d00"}],"stop_reason":"max_tokens","stop_sequence":null,"usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":10,"service_tier":"standard"}}
+
+
+curl -X POST "https://api.deepseek.com/anthropic/v1/messages" \
+-H "x-api-key: sk-f3962c1d3c0546f394178ddc15c7f238" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "deepseek-v4-flash",
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "messages": [
+    {"role":"user","content":"你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"}
+  ],
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "获取指定城市实时天气",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "城市名称"
+          }
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "calc_number",
+      "description": "数字加减乘除计算",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {"type": "number"},
+          "b": {"type": "number"},
+          "op": {"type": "string","enum":["add","sub","mul","div"]}
+        },
+        "required": ["a","b","op"]
+      }
+    }
+  ],
+  "tool_choice": {"type": "auto"}
+}'
+
+{"id":"b838fea0-baab-409e-8ac9-0ae6135c268f","type":"message","role":"assistant","model":"deepseek-v4-flash","content":[{"type":"thinking","thinking":"用","signature":"b838fea0-baab-409e-8ac9-0ae6135c268f"},{"type":"text","text":"你"},{"type":"tool_use","id":"call_00_2GolYxHb1upOKX0yMSte7565","name":"get_weather","input":{"city":"北京"}},{"type":"tool_use","id":"call_01_uYnSYSY6QSLJAmvGJ4133883","name":"calc_number","input":{"a":156,"b":44,"op":"add"}}],"stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":126,"cache_creation_input_tokens":0,"cache_read_input_tokens":256,"output_tokens":169,"service_tier":"standard"}}
+
+curl -X POST "https://api.deepseek.com/anthropic/v1/messages" \
+-H "x-api-key: sk-f3962c1d3c0546f394178ddc15c7f238" \
+-H "Content-Type: application/json" \
+-d '{
+  "model": "deepseek-v4-flash",
+  "max_tokens": 2048,
+  "temperature": 0.7,
+  "stream": true,
+  "messages": [
+    {"role":"user","content":"你好！请帮我查询北京天气，并且计算 156+44，先跟我打招呼"}
+  ],
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "获取指定城市实时天气",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "城市名称"
+          }
+        },
+        "required": ["city"]
+      }
+    },
+    {
+      "name": "calc_number",
+      "description": "数字加减乘除计算",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "a": {"type": "number"},
+          "b": {"type": "number"},
+          "op": {"type": "string","enum":["add","sub","mul","div"]}
+        },
+        "required": ["a","b","op"]
+      }
+    }
+  ],
+  "tool_choice": {"type": "auto"}
+}'
+
+event: message_start
+data: {"type":"message_start","message":{"id":"326ce330-fb17-445a-b2a3-d0a30dc48ee6","type":"message","role":"assistant","model":"deepseek-v4-flash","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":126,"cache_creation_input_tokens":0,"cache_read_input_tokens":256,"output_tokens":0,"service_tier":"standard"}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
+
+event: ping
+data: {"type":"ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"用户"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"326ce330-fb17-445a-b2a3-d0a30dc48ee6"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"你好"}}
+
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1}
+
+event: content_block_start
+data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use","id":"call_00_94ymQ3xDJaI0Q1t1Pzmm4144","name":"get_weather","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"{"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"city"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":": "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"北京"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":2,"delta":{"type":"input_json_delta","partial_json":"}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":2}
+
+event: content_block_start
+data: {"type":"content_block_start","index":3,"content_block":{"type":"tool_use","id":"call_01_XkwTq8c9YDfAfL5NoosR1790","name":"calc_number","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"{"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":": "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"156"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":", "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"b"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":": "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"44"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":", "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"op"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":": "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"add"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":3,"delta":{"type":"input_json_delta","partial_json":"}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":3}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{"input_tokens":126,"cache_creation_input_tokens":0,"cache_read_input_tokens":256,"output_tokens":188,"service_tier":"standard"}}
+
+event: message_stop
+data: {"type":"message_stop"}
