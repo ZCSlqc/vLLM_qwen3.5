@@ -302,6 +302,7 @@ async def anthropic_messages(request: Request):
     anth_system = anth_body.get("system", [])
     anth_tools = anth_body.get("tools", [])
     model = anth_body.get("model", MODEL_NAME)
+    model = MODEL_NAME # anthropic模型名称不一定按照settings
     max_tokens = anth_body.get("max_tokens", 512)
     stream = anth_body.get("stream", False)
 
